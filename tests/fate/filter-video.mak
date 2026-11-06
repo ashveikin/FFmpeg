@@ -508,6 +508,13 @@ fate-filter-mpdecimate-mode-1: CMD = framecrc -lavfi testsrc2=r=4:d=5,fps=5,mpde
 FATE_FILTER-$(call FILTERFRAMECRC, TESTSRC2 FPS MPDECIMATE) += fate-filter-mpdecimate-mode-1-min-3
 fate-filter-mpdecimate-mode-1-min-3: CMD = framecrc -lavfi testsrc2=r=2:d=7,fps=7,mpdecimate=mode=1:min=3 -pix_fmt yuv420p
 
+FATE_FILTER-$(call FILTERFRAMECRC, TESTSRC2 AMPLIFY) += fate-filter-amplify-yuv420p
+fate-filter-amplify-yuv420p: CMD = framecrc -lavfi "testsrc2=r=3:d=5,amplify=enable=gte(n\,10)" -pix_fmt yuv420p
+
+FATE_FILTER-$(call FILTERFRAMECRC, TESTSRC2 AMPLIFY FORMAT SCALE) += fate-filter-amplify-yuv420p10le fate-filter-amplify-gbrpf32
+fate-filter-amplify-yuv420p10le: CMD = framecrc -lavfi testsrc2=r=3:d=5,scale,format=yuv420p10,amplify,scale -pix_fmt yuv420p10le -sws_flags +accurate_rnd+bitexact
+fate-filter-amplify-gbrpf32: CMD = framecrc -lavfi testsrc2=r=3:d=5,scale,format=gbrpf32,amplify,scale -pix_fmt gbrp -sws_flags +accurate_rnd+bitexact
+
 FATE_FILTER-$(call FILTERFRAMECRC, FPS TESTSRC2) += $(addprefix fate-filter-fps-, up up-round-down up-round-up down down-round-down down-round-up down-eof-pass start-drop start-fill single)
 fate-filter-fps-up: CMD = framecrc -lavfi testsrc2=r=3:d=2,fps=7
 fate-filter-fps-up-round-down: CMD = framecrc -lavfi testsrc2=r=3:d=2,fps=7:round=down
