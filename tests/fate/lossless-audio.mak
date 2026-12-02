@@ -1,6 +1,10 @@
 FATE_SAMPLES_LOSSLESS_AUDIO-$(call DEMDEC, MOV, ALAC, ARESAMPLE_FILTER) += fate-lossless-alac
 fate-lossless-alac: CMD = md5 -i $(TARGET_SAMPLES)/lossless-audio/inside.m4a -f s16le -af aresample
 
+FATE_SAMPLES_LOSSLESS_AUDIO-$(call DEMDEC, APAC, APAC, ARESAMPLE_FILTER) += fate-lossless-apac-u8 fate-lossless-apac-s16
+fate-lossless-apac-u8: CMD = md5 -i $(TARGET_SAMPLES)/lossless-audio/luckynight-u8.apc -f u8 -af aresample
+fate-lossless-apac-s16: CMD = md5 -i $(TARGET_SAMPLES)/lossless-audio/luckynight-s16.apc -f s16le -af aresample
+
 FATE_SAMPLES_LOSSLESS_AUDIO-$(call DEMDEC, MLP, MLP) += fate-lossless-meridianaudio
 fate-lossless-meridianaudio: CMD = md5 -i $(TARGET_SAMPLES)/lossless-audio/luckynight-partial.mlp -f s16le
 
